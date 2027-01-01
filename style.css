@@ -1,12 +1,100 @@
-body
-{
-	background: #262626;
+body {
+  margin: 0;
+  background: #030512;
+  overflow: hidden;
 }
-#c
-{
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
+#view {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-touch-callout: none;
+}
+#dock,
+#controls,
+#dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#dock {
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  color: #f5f8ff;
+  font:
+    600 14px system-ui,
+    sans-serif;
+  background: #080c1edb;
+  border: 1px solid #bddaff45;
+  box-shadow: 0 6px 24px #0005;
+  backdrop-filter: blur(14px);
+  border-radius: 32px;
+  padding: 4px;
+  pointer-events: auto;
+  user-select: none;
+}
+#controls[hidden] {
+  display: none;
+}
+#dock label {
+  padding-left: 12px;
+  white-space: nowrap;
+}
+#dock input {
+  width: clamp(80px, 17vw, 220px);
+  height: 44px;
+  margin: 0 10px;
+  cursor: pointer;
+  accent-color: #c08aff;
+  touch-action: none;
+}
+#dock output {
+  font-variant-numeric: tabular-nums;
+  width: 46px;
+  text-align: center;
+}
+#dock button {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: bold 18px system-ui;
+  touch-action: manipulation;
+}
+#dock button:hover,
+#dock button:focus-visible {
+  background: #ffffff22;
+}
+#dock :focus-visible {
+  outline: 2px solid white;
+}
+@media (max-width: 455px) {
+  #dock {
+    font-size: 12px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+  #dock input {
+    width: clamp(56px, calc(100vw - 255px), 170px);
+    margin: 0 5px;
+  }
+  #dock label {
+    padding-left: 7px;
+  }
+  #dock output {
+    width: 36px;
+  }
+}
+@media (max-height: 480px) {
+  #dock {
+    bottom: calc(3px + env(safe-area-inset-bottom));
+  }
 }

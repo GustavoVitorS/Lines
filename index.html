@@ -1,14 +1,31 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-  <title>Lines</title>
-</head>
-<body>
-  <canvas id="c"></canvas>
-  <script src="script.js"></script>
-</body>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#060818" />
+    <title>Lines • Gustavo Vitor</title>
+    <link rel="stylesheet" href="style.css?v=auto2" />
+    <script defer src="script.js?v=auto2"></script>
+  </head>
+  <body>
+    <canvas id="view" aria-label="Lines"></canvas>
+    <aside id="dock" aria-label="Controles">
+      <div id="controls">
+        <label for="amount">Torção</label
+        ><input id="amount" type="range" min="0" max="100" value="50" /><output for="amount">50%</output
+        ><button id="pause" type="button" title="Pausar" aria-label="Pausar">Ⅱ</button>
+      </div>
+      <button
+        id="fold"
+        type="button"
+        aria-expanded="true"
+        aria-controls="controls"
+        title="Ocultar controles"
+        aria-label="Ocultar controles"
+      >
+        ⌄
+      </button>
+    </aside>
+  </body>
 </html>
